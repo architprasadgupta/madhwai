@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Madhwai — NSRCEL Pitch Deck</title>
+<meta name="description" content="Madhwai — digital commerce infrastructure for India's street-food economy. NSRCEL incubation application." />
+<link rel="icon" href="assets/madhwai-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0A3B2A;
+    --ink-2: #124430;
+    --ink-3: #1E5340;
+    --gold: #F0D264;
+    --gold-dim: #C9AE4E;
+    --mint: #C7D9CD;
+    --sage: #A9BFB2;
+    --paper: #F6F4EC;
+    --line: rgba(199, 217, 205, 0.18);
+    --line-strong: rgba(199, 217, 205, 0.34);
+    --max: 1100px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--mint);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(60vw 50vh at 78% -8%, rgba(240, 210, 100, 0.10), transparent 62%),
+      radial-gradient(52vw 46vh at 4% 34%, rgba(30, 83, 64, 0.55), transparent 66%);
+  }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--paper);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin: 0;
+  }
+
+  p { margin: 0; }
+
+  /* ---------- progress + nav ---------- */
+
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    z-index: 60;
+  }
+
+  .slidenav {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .slidenav a {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    transition: background .25s ease, transform .25s ease, border-color .25s ease;
+  }
+
+  .slidenav a:hover { border-color: var(--gold); transform: scale(1.35); }
+  .slidenav a.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+
+  /* ---------- slide shell ---------- */
+
+  .slide {
+    position: relative;
+    z-index: 1;
+    padding: 96px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .slide > .inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .slide h2,
+  #contact h2 {
+    font-size: clamp(30px, 4.6vw, 50px);
+    max-width: 19ch;
+  }
+
+  .lede {
+    margin-top: 20px;
+    font-size: clamp(16px, 1.55vw, 18.5px);
+    max-width: 62ch;
+    color: var(--sage);
+  }
+
+  .num {
+    position: absolute;
+    right: 40px;
+    bottom: 34px;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: rgba(199, 217, 205, 0.36);
+  }
+
+  .kicker {
+    margin-top: 44px;
+    padding-left: 18px;
+    border-left: 2px solid var(--gold);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.45;
+    color: var(--paper);
+    max-width: 60ch;
+  }
+
+  .note {
+    margin-top: 26px;
+    font-size: 12.5px;
+    color: rgba(199, 217, 205, 0.44);
+    max-width: 70ch;
+  }
+
+  /* ---------- tags ---------- */
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .tag-fact       { color: var(--mint); border-color: var(--line-strong); background: rgba(199,217,205,.07); }
+  .tag-hypothesis { color: var(--gold); border-color: rgba(240,210,100,.4); background: rgba(240,210,100,.08); }
+  .tag-vision     { color: var(--sage); border-color: rgba(169,191,178,.3); background: transparent; }
+  .tag-target     { color: var(--ink); border-color: var(--gold); background: var(--gold); }
+
+  /* ---------- generic cards ---------- */
+
+  .grid {
+    display: grid;
+    gap: 18px;
+    margin-top: 48px;
+  }
+
+  .g-2 { grid-template-columns: repeat(2, 1fr); }
+  .g-3 { grid-template-columns: repeat(3, 1fr); }
+  .g-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    background: rgba(18, 68, 48, 0.42);
+    transition: border-color .3s ease, transform .3s ease, background .3s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(240, 210, 100, 0.34);
+    background: rgba(30, 83, 64, 0.5);
+    transform: translateY(-3px);
+  }
+
+  .card .idx {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 14.5px;
+    color: var(--sage);
+    line-height: 1.6;
+  }
+
+  .card .tag { margin-bottom: 14px; }
+
+  /* ---------- stats ---------- */
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 48px;
+  }
+
+  .stat {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 30px 26px;
+    background: rgba(18, 68, 48, 0.42);
+  }
+
+  .stat b {
+    display: block;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(34px, 5vw, 50px);
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--sage);
+  }
+
+  .stat .tag { margin-top: 16px; }
+
+  /* ---------- flow rows ---------- */
+
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .flow .step {
+    flex: 1 1 180px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 20px;
+    background: rgba(18, 68, 48, 0.42);
+  }
+
+  .flow .arrow {
+    align-self: center;
+    color: var(--gold);
+    font-size: 18px;
+    flex: 0 0 auto;
+  }
+
+  .flow .step .idx {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 12.5px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .flow .step h3 { font-size: 17px; margin-bottom: 8px; }
+  .flow .step p { font-size: 13.5px; color: var(--sage); line-height: 1.55; }
+
+  /* ---------- title slide ---------- */
+
+  #s1 {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+  }
+
+  #s1 .logo {
+    width: min(360px, 74vw);
+    display: block;
+    margin-bottom: 34px;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
+    border-radius: 10px;
+    background: var(--paper);
+    padding: 14px 18px;
+  }
+
+  #s1 h1 {
+    font-size: clamp(42px, 7.4vw, 82px);
+    max-width: 16ch;
+  }
+
+  #s1 h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .wordmark {
+    font-size: 12px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 26px;
+  }
+
+  .byline {
+    margin-top: 44px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--sage);
+    letter-spacing: 0.04em;
+  }
+
+  .scroll-hint {
+    margin-top: 40px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(199,217,205,.4);
+  }
+
+  /* ---------- quote slide ---------- */
+
+  .quote {
+    margin-top: 40px;
+    position: relative;
+    padding: 40px 34px 34px;
+    border: 1px solid rgba(240, 210, 100, 0.26);
+    border-radius: 16px;
+    background: rgba(18, 68, 48, 0.42);
+  }
+
+  .quote .mark {
+    position: absolute;
+    top: -6px; left: 22px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 78px;
+    color: rgba(240, 210, 100, 0.45);
+    line-height: 1;
+  }
+
+  .quote p {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(19px, 2.7vw, 28px);
+    line-height: 1.42;
+    color: var(--paper);
+  }
+
+  /* ---------- model comparison ---------- */
+
+  .models {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 48px;
+  }
+
+  .model {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px 26px;
+    background: rgba(18, 68, 48, 0.32);
+    text-align: center;
+  }
+
+  .model.is-ours {
+    border-color: rgba(240, 210, 100, 0.4);
+    background: rgba(30, 83, 64, 0.5);
+  }
+
+  .model .label {
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 22px;
+  }
+
+  .model.is-ours .label { color: var(--gold); }
+
+  .model .chain span {
+    display: block;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 21px;
+    color: var(--paper);
+    padding: 7px 0;
+  }
+
+  .model .chain i {
+    display: block;
+    font-style: normal;
+    color: rgba(199,217,205,.42);
+    font-size: 14px;
+  }
+
+  .model .foot {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--sage);
+  }
+
+  /* ---------- cluster diagram ---------- */
+
+  .cluster-wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 26px;
+    margin-top: 48px;
+    align-items: center;
+  }
+
+  .cluster {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 380px;
+    justify-self: center;
+    width: 100%;
+    border-radius: 50%;
+    border: 1px dashed rgba(240, 210, 100, 0.38);
+    background: radial-gradient(circle, rgba(240,210,100,.09), transparent 68%);
+    display: grid;
+    place-items: center;
+  }
+
+  .cluster .core {
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    padding: 8px;
+  }
+
+  .cluster .dot {
+    position: absolute;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 5px rgba(199, 217, 205, 0.12);
+  }
+
+  .cluster .radius {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(199,217,205,.5);
+    white-space: nowrap;
+  }
+
+  .steps-list { list-style: none; margin: 0; padding: 0; counter-reset: sl; }
+
+  .steps-list li {
+    counter-increment: sl;
+    position: relative;
+    padding: 16px 0 16px 46px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15.5px;
+    color: var(--mint);
+  }
+
+  .steps-list li:last-child { border-bottom: none; }
+
+  .steps-list li::before {
+    content: counter(sl, decimal-leading-zero);
+    position: absolute;
+    left: 0; top: 16px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 13px;
+    color: var(--gold);
+  }
+
+  /* ---------- timeline ---------- */
+
+  .timeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .timeline .tl {
+    flex: 1 1 96px;
+    text-align: center;
+    padding: 14px 6px;
+    font-size: 13px;
+    color: var(--sage);
+    border-bottom: 2px solid var(--line-strong);
+    position: relative;
+  }
+
+  .timeline .tl.done {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    font-weight: 600;
+  }
+
+  .timeline .tl::after {
+    content: "";
+    position: absolute;
+    bottom: -5px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .timeline .tl.done::after { background: var(--gold); }
+
+  .checklist { list-style: none; margin: 18px 0 0; padding: 0; }
+
+  .checklist li {
+    position: relative;
+    padding: 9px 0 9px 26px;
+    font-size: 15px;
+    color: var(--mint);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 13px;
+  }
+
+  .milestone {
+    border: 1px solid rgba(240, 210, 100, 0.4);
+    border-radius: 16px;
+    padding: 30px 26px;
+    background: rgba(240, 210, 100, 0.07);
+  }
+
+  .milestone b {
+    display: block;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(32px, 4.6vw, 46px);
+    color: var(--gold);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- why us ---------- */
+
+  .why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 48px;
+  }
+
+  .why .col {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 26px;
+    background: rgba(18, 68, 48, 0.42);
+  }
+
+  .why .col h3 {
+    font-size: 21px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .why ul { list-style: none; margin: 0; padding: 0; }
+
+  .why li {
+    position: relative;
+    padding: 11px 0 11px 20px;
+    font-size: 14.5px;
+    color: var(--sage);
+    line-height: 1.55;
+  }
+
+  .why li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 20px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .why li strong { color: var(--paper); font-weight: 600; }
+
+  /* ---------- close ---------- */
+
+  #s15 { border-bottom: none; }
+
+  #s15 h2 {
+    font-size: clamp(34px, 6vw, 62px);
+    max-width: 16ch;
+  }
+
+  #s15 h2 em { font-style: normal; color: var(--gold); }
+
+  .ask {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 52px;
+  }
+
+  .ask .box {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px 26px;
+    background: rgba(18, 68, 48, 0.42);
+  }
+
+  .ask .box.is-ask {
+    border-color: rgba(240, 210, 100, 0.42);
+    background: rgba(240, 210, 100, 0.07);
+  }
+
+  .ask .label {
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .ask b {
+    display: block;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--paper);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .ask .box.is-ask b { color: var(--gold); }
+
+  .ask p {
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: var(--sage);
+  }
+
+  /* ---------- contact ---------- */
+
+  #contact {
+    padding: 96px 28px 110px;
+    background: rgba(10, 59, 42, 0.6);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .contact-form {
+    margin-top: 42px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 34px;
+    background: rgba(18, 68, 48, 0.5);
+  }
+
+  .form-row { display: flex; flex-direction: column; gap: 8px; }
+  .form-row-full { grid-column: 1 / -1; }
+
+  .contact-form label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: rgba(10, 59, 42, 0.72);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .contact-form textarea { resize: vertical; min-height: 110px; }
+
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(240, 210, 100, 0.16);
+  }
+
+  .contact-form select option { background: var(--ink); color: var(--paper); }
+
+  .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: none;
+    border-radius: 100px;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, opacity .2s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) { background: #FFE47F; transform: translateY(-2px); }
+  .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+
+  .form-status { font-size: 13.5px; color: var(--sage); margin: 0; }
+  .form-status[data-state="ok"]  { color: var(--gold); }
+  .form-status[data-state="err"] { color: #F0A38A; }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 34px 28px 46px;
+    text-align: center;
+    font-size: 12.5px;
+    color: rgba(199,217,205,.4);
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---------- reveal ---------- */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 900px) {
+    .g-3, .g-4 { grid-template-columns: repeat(2, 1fr); }
+    .cluster-wrap { grid-template-columns: 1fr; }
+    .cluster { max-width: 320px; margin: 0 auto; }
+  }
+
+  @media (max-width: 720px) {
+    .slide { padding: 72px 20px; }
+    #contact { padding: 72px 20px 90px; }
+    .slidenav { display: none; }
+    .num { right: 20px; bottom: 24px; }
+    .g-2, .g-3, .g-4, .models, .why, .ask, .stats { grid-template-columns: 1fr; }
+    .contact-form { grid-template-columns: 1fr; padding: 24px; }
+    .flow .arrow { display: none; }
+    .timeline .tl { flex: 1 1 33%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="slidenav" id="slidenav" aria-label="Slide navigation"></nav>
+
+<!-- 01 — TITLE -->
+<section class="slide" id="s1">
+  <div class="inner">
+    <img class="logo reveal" src="assets/madhwai-logo.png" alt="Madhwai — Where Food Brings Us Together" />
+    <p class="wordmark reveal">NSRCEL Incubation Application</p>
+    <h1 class="reveal">Digitizing India's <em>street-food economy</em></h1>
+    <p class="lede reveal">Digital commerce infrastructure for local street vendors — starting with discovery, ordering and delivery.</p>
+    <p class="byline reveal">Archit Gupta &nbsp;·&nbsp; Sahitya &nbsp;·&nbsp; Tushar Singh &nbsp;&nbsp;—&nbsp;&nbsp; madhwai.online</p>
+    <p class="scroll-hint reveal">Scroll to begin &nbsp;↓</p>
+  </div>
+  <span class="num">01 / 15</span>
+</section>
+
+<!-- 02 — SCALE -->
+<section class="slide" id="s2">
+  <div class="inner">
+    <p class="eyebrow reveal">The scale of what already exists</p>
+    <h2 class="reveal">The food India already loves</h2>
+    <p class="lede reveal">Chaat, vada pav, litti-chokha, momos, dosa, kathi rolls, jhal muri, pani puri — every neighbourhood already has vendors people are loyal to. This is not a gap in supply. It's a gap in reach.</p>
+
+    <div class="stats">
+      <div class="stat reveal"><b>10M</b><span>street vendors across India</span><span class="tag tag-fact">Fact</span></div>
+      <div class="stat reveal"><b>₹8,000 Cr</b><span>estimated daily street-food market</span><span class="tag tag-fact">Fact</span></div>
+      <div class="stat reveal"><b>~0%</b><span>of that market digitally discoverable today</span><span class="tag tag-fact">Fact</span></div>
+    </div>
+
+    <p class="kicker reveal">Every region has its own vendors, recipes and traditions. Madhwai's ambition is not to standardize this — it's to connect it.</p>
+    <p class="note reveal">Source: industry estimates on India's informal street-food sector, as referenced in company research.</p>
+  </div>
+  <span class="num">02 / 15</span>
+</section>
+
+<!-- 03 — PROBLEM -->
+<section class="slide" id="s3">
+  <div class="inner">
+    <p class="eyebrow reveal">The problem</p>
+    <h2 class="reveal">Great vendors, constrained by geography</h2>
+    <p class="lede reveal">This is bigger than "food delivery." It's about who gets to participate in the digital economy.</p>
+
+    <div class="grid g-3">
+      <div class="card reveal">
+        <p class="idx">01</p>
+        <h3>Bound to physical footfall</h3>
+        <p>A vendor's entire business depends on being physically seen from the street — location, not quality, decides reach.</p>
+      </div>
+      <div class="card reveal">
+        <p class="idx">02</p>
+        <h3>No digital identity</h3>
+        <p>No storefront, no discoverability beyond a few hundred metres, no record of the trust they've already earned.</p>
+      </div>
+      <div class="card reveal">
+        <p class="idx">03</p>
+        <h3>Excluded from formal systems</h3>
+        <p>Without digital records, vendors have no path to recognition, protection or the credit that organized businesses take for granted.</p>
+      </div>
+    </div>
+
+    <p class="kicker reveal">A vendor can make food people genuinely love — and still struggle, because customers can't discover them beyond arm's reach.</p>
+  </div>
+  <span class="num">03 / 15</span>
+</section>
+
+<!-- 04 — WHY MADHWAI EXISTS -->
+<section class="slide" id="s4">
+  <div class="inner">
+    <p class="eyebrow reveal">Why Madhwai exists</p>
+
+    <div class="quote reveal">
+      <span class="mark">“</span>
+      <p>A chhole bhature vendor whose food I loved had his cart dragged away and demolished while he was crying. He told me that even after paying bribes, the harassment never stopped.</p>
+    </div>
+
+    <p class="note reveal">This is Archit's personal, first-hand account — not a claim about any specific authority or system.</p>
+
+    <p class="kicker reveal">What stayed with him wasn't the demolition. It was the contradiction: a vendor with food people genuinely loved — still entirely vulnerable, because his business lived and died by one physical cart, one location, and word of mouth.</p>
+  </div>
+  <span class="num">04 / 15</span>
+</section>
+
+<!-- 05 — INSIGHT -->
+<section class="slide" id="s5">
+  <div class="inner">
+    <p class="eyebrow reveal">The insight</p>
+    <h2 class="reveal">Convenience doesn't require replacing the vendor</h2>
+    <p class="lede reveal">Customers increasingly want digital ordering. That doesn't mean local food supply has to be replaced by centralized kitchens.</p>
+
+    <div class="models">
+      <div class="model reveal">
+        <p class="label">The centralized model</p>
+        <div class="chain">
+          <span>Centralize</span><i>↓</i>
+          <span>Standardize</span><i>↓</i>
+          <span>Deliver</span>
+        </div>
+        <p class="foot">Dark kitchens, one recipe, mass production.</p>
+      </div>
+      <div class="model is-ours reveal">
+        <p class="label">The Madhwai model</p>
+        <div class="chain">
+          <span>Discover</span><i>↓</i>
+          <span>Digitize</span><i>↓</i>
+          <span>Connect</span><i>↓</i>
+          <span>Fulfill</span>
+        </div>
+        <p class="foot">Existing vendors, existing recipes, digital reach.</p>
+      </div>
+    </div>
+
+    <p class="note reveal">We're not saying one model is universally better — the structural difference is where each one starts.</p>
+  </div>
+  <span class="num">05 / 15</span>
+</section>
+
+<!-- 06 — HOW IT WORKS -->
+<section class="slide" id="s6">
+  <div class="inner">
+    <p class="eyebrow reveal">How it works</p>
+    <h2 class="reveal">Vendor-first, by architecture</h2>
+
+    <div class="flow">
+      <div class="step reveal"><p class="idx">01</p><h3>Discover</h3><p>Customers see nearby vendors who have no online presence today.</p></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><p class="idx">02</p><h3>Digitize</h3><p>Vendor gets a digital identity, menu and storefront.</p></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><p class="idx">03</p><h3>Order</h3><p>Simple digital ordering and payments, built for cart-scale businesses.</p></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><p class="idx">04</p><h3>Fulfill</h3><p>Delivery connects that digital demand back to the physical vendor.</p></div>
+    </div>
+
+    <p class="kicker reveal">Delivery is one layer of this system — not the whole company.</p>
+  </div>
+  <span class="num">06 / 15</span>
+</section>
+
+<!-- 07 — DENSITY -->
+<section class="slide" id="s7">
+  <div class="inner">
+    <p class="eyebrow reveal">Why this can be different</p>
+    <h2 class="reveal">Organizing supply at the neighbourhood level</h2>
+    <p class="lede reveal">Instead of treating every vendor as an isolated restaurant, nearby vendors form one local network.</p>
+
+    <div class="cluster-wrap">
+      <div class="cluster reveal">
+        <div class="core">Primary<br />vendor</div>
+        <span class="dot" style="top:14%;left:26%"></span>
+        <span class="dot" style="top:22%;right:18%"></span>
+        <span class="dot" style="bottom:28%;left:14%"></span>
+        <span class="dot" style="bottom:20%;right:26%"></span>
+        <span class="dot" style="top:48%;right:8%"></span>
+        <span class="dot" style="top:52%;left:6%"></span>
+        <p class="radius">~200m nearby-vendor cluster</p>
+      </div>
+      <div class="reveal">
+        <h3 style="font-size:19px;margin-bottom:8px;">What one order can trigger</h3>
+        <ol class="steps-list">
+          <li>Customer picks a vendor</li>
+          <li>Nearby vendors in the same cluster become visible too</li>
+          <li>One delivery trip can serve multiple orders in the cluster</li>
+          <li>Supply gets organized street-by-street, not city-wide</li>
+        </ol>
+        <p style="margin-top:20px"><span class="tag tag-fact">Fact</span> &nbsp;Built into the product today</p>
+      </div>
+    </div>
+  </div>
+  <span class="num">07 / 15</span>
+</section>
+
+<!-- 08 — EXPERIMENTS -->
+<section class="slide" id="s8">
+  <div class="inner">
+    <p class="eyebrow reveal">Experimentation &amp; learning</p>
+    <h2 class="reveal">What we believed, tested, and learned</h2>
+
+    <div class="grid g-2">
+      <div class="card reveal">
+        <span class="tag tag-fact">Experiment</span>
+        <h3>We looked at raw-material transport costs directly</h3>
+        <p>Cost per trip is largely fixed — moving 200kg vs 500kg didn't double the cost. Logistics is a density game, not a volume game.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-hypothesis">Hypothesis</span>
+        <h3>We now believe density beats order volume</h3>
+        <p>A small area with enough vendors and customers should produce lower cost-per-delivery than chasing orders city-wide. Not yet proven — the next test.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-fact">Experiment</span>
+        <h3>We stress-tested the backend before real users touch it</h3>
+        <p>Found and fixed critical issues — an order-placement permissions bug, a silent rating bug — ahead of any live order.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-fact">Fact</span>
+        <h3>We chose infrastructure that keeps costs near zero</h3>
+        <p>Rejected Google Maps (requires a payment method to activate in India); moved to an open-source maps stack instead.</p>
+      </div>
+    </div>
+  </div>
+  <span class="num">08 / 15</span>
+</section>
+
+<!-- 09 — PRODUCT -->
+<section class="slide" id="s9">
+  <div class="inner">
+    <p class="eyebrow reveal">Product</p>
+    <h2 class="reveal">Three apps, one connected system</h2>
+
+    <div class="grid g-3">
+      <div class="card reveal"><h3>Customer app</h3><p>Discover vendors, order, track live.</p></div>
+      <div class="card reveal"><h3>Vendor app</h3><p>Digital storefront + order management.</p></div>
+      <div class="card reveal"><h3>Delivery app</h3><p>Rider batching + live location.</p></div>
+    </div>
+
+    <p class="kicker reveal">React Native + Expo &nbsp;·&nbsp; Supabase (PostgreSQL + PostGIS) &nbsp;·&nbsp; Real-time tracking &nbsp;·&nbsp; Open-source maps stack</p>
+    <p class="note reveal"><span class="tag tag-fact">Fact</span> &nbsp;Built — final testing in progress</p>
+  </div>
+  <span class="num">09 / 15</span>
+</section>
+
+<!-- 10 — PROGRESS -->
+<section class="slide" id="s10">
+  <div class="inner">
+    <p class="eyebrow reveal">Progress so far</p>
+    <h2 class="reveal">From idea to a testable product</h2>
+
+    <div class="timeline reveal">
+      <div class="tl done">Idea</div>
+      <div class="tl done">Research</div>
+      <div class="tl done">Design</div>
+      <div class="tl done">Build</div>
+      <div class="tl done">MVP</div>
+      <div class="tl">Deploy</div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="card reveal">
+        <span class="tag tag-fact">Fact</span>
+        <h3>What's built</h3>
+        <ul class="checklist">
+          <li>Three apps (customer, vendor, delivery)</li>
+          <li>Production backend — full schema, spatial search, security policies</li>
+          <li>Live landing page at madhwai.online</li>
+        </ul>
+      </div>
+      <div class="milestone reveal">
+        <span class="tag tag-target">Target</span>
+        <p style="margin-top:16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)">Next milestone</p>
+        <b style="margin-top:10px">First 100 orders</b>
+        <p style="margin-top:14px;font-size:14.5px;color:var(--sage)">The bridge from building to proving.</p>
+      </div>
+    </div>
+  </div>
+  <span class="num">10 / 15</span>
+</section>
+
+<!-- 11 — ECONOMICS -->
+<section class="slide" id="s11">
+  <div class="inner">
+    <p class="eyebrow reveal">Economics</p>
+    <h2 class="reveal">How Madhwai makes money — and the density bet</h2>
+
+    <div class="grid g-4">
+      <div class="card reveal">
+        <span class="tag tag-fact">Fact</span>
+        <h3>Customer commission</h3>
+        <p>20% on order value, charged to the customer — vendor keeps the full menu price.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-hypothesis">Hypothesis</span>
+        <h3>Delivery + platform fee</h3>
+        <p>A small per-order fee; exact structure to be validated in the pilot.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-vision">Vision</span>
+        <h3>Vendor services &amp; ads</h3>
+        <p>Legal assistance fees, stall promotion, sponsored listings — once vendor base exists.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-vision">Vision</span>
+        <h3>Supply &amp; sustainability</h3>
+        <p>Raw-material margin, UCO collection &amp; resale — later-stage revenue.</p>
+      </div>
+    </div>
+
+    <p class="kicker reveal"><strong>The density bet:</strong> cost per delivery falls as vendor + customer density in one zone rises — batching, not volume, is the lever we're testing first.</p>
+  </div>
+  <span class="num">11 / 15</span>
+</section>
+
+<!-- 12 — GTM -->
+<section class="slide" id="s12">
+  <div class="inner">
+    <p class="eyebrow reveal">Go-to-market</p>
+    <h2 class="reveal">One dense zone, then repeat the playbook</h2>
+
+    <div class="flow">
+      <div class="step reveal"><h3>Vendor outreach</h3></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><h3>Cluster formation</h3></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><h3>First customers</h3></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><h3>First 100 orders</h3></div>
+      <span class="arrow reveal">→</span>
+      <div class="step reveal"><h3>Repeatable playbook</h3></div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="card reveal">
+        <h3>Zone</h3>
+        <p>One dense residential area in Noida / Greater Noida — small enough to test density, dense enough to matter.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag tag-fact">Fact</span>
+        <h3>Vendors</h3>
+        <p>5–10 vendors have already expressed interest in piloting with us.</p>
+      </div>
+    </div>
+  </div>
+  <span class="num">12 / 15</span>
+</section>
+
+<!-- 13 — WHY US, WHY NOW -->
+<section class="slide" id="s13">
+  <div class="inner">
+    <p class="eyebrow reveal">Why us, why now</p>
+    <h2 class="reveal">Why us? Why now?</h2>
+
+    <div class="why">
+      <div class="col reveal">
+        <h3>Why us</h3>
+        <ul>
+          <li><strong>Archit</strong> — product &amp; tech, building hands-on for ~2 years</li>
+          <li><strong>Sahitya</strong> — operations, village background, closer to ground-level vendor reality</li>
+          <li><strong>Tushar</strong> — technology, learning and building alongside the team</li>
+          <li>A founder story that's personal, not theoretical</li>
+        </ul>
+      </div>
+      <div class="col reveal">
+        <h3>Why now</h3>
+        <ul>
+          <li><strong>Street Vendors Act, 2014</strong> makes formal recognition legally possible</li>
+          <li><strong>UPI and smartphones</strong> have reached the vendor, not just the customer</li>
+          <li><strong>Quick-commerce</strong> has trained consumers to expect fast, local ordering</li>
+          <li><strong>Open-source infrastructure</strong> makes a low-cost model viable for the first time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="num">13 / 15</span>
+</section>
+
+<!-- 14 — VISION -->
+<section class="slide" id="s14">
+  <div class="inner">
+    <p class="eyebrow reveal">The bigger vision</p>
+    <h2 class="reveal">Connect India's food ecosystem — don't standardize it</h2>
+
+    <div class="grid g-4">
+      <div class="card reveal"><h3>Vendor network</h3><p>Digitized local vendors, connected neighbourhood by neighbourhood.</p></div>
+      <div class="card reveal"><h3>Supplier access</h3><p>Vendors linked to more organized, quality-conscious raw-material sources.</p></div>
+      <div class="card reveal"><h3>Regional products</h3><p>Small manufacturers turning local ingredients into modern products.</p></div>
+      <div class="card reveal"><h3>Consumer discovery</h3><p>Authentic regional food and better nutrition, made easy to find.</p></div>
+    </div>
+
+    <p class="kicker reveal">Example (illustrative): a modern sattu-based protein drink — a familiar regional ingredient made convenient for students and office-goers.</p>
+    <p class="note reveal"><span class="tag tag-vision">Vision</span> &nbsp;Long-term direction — not part of the current MVP</p>
+  </div>
+  <span class="num">14 / 15</span>
+</section>
+
+<!-- 15 — CLOSE -->
+<section class="slide" id="s15">
+  <div class="inner">
+    <h2 class="reveal">Digitize the vendor.<br /><em>Don't replace the vendor.</em></h2>
+    <p class="lede reveal">That's Madhwai — digital commerce infrastructure for India's street-food economy, starting with the vendors already serving your neighbourhood.</p>
+
+    <div class="ask">
+      <div class="box reveal">
+        <p class="label">Immediate milestone</p>
+        <b>First 100 real orders</b>
+        <p>Validate vendor adoption, density and repeat demand in one zone.</p>
+      </div>
+      <div class="box is-ask reveal">
+        <p class="label">What we're asking for</p>
+        <b>₹5–10 Lakh</b>
+        <p>+ incubation &amp; mentorship to run the pilot, complete beta and validate the model.</p>
+      </div>
+    </div>
+  </div>
+  <span class="num">15 / 15</span>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner" style="max-width:var(--max);margin:0 auto;">
+    <p class="eyebrow reveal">Get in touch</p>
+    <h2 class="reveal">Let's talk</h2>
+    <p class="lede reveal">Interested in Madhwai — as an incubator, mentor, investor, vendor or customer? Leave your details and we'll get back to you.</p>
+
+    <form class="contact-form reveal" id="contact-form">
+      <input type="hidden" name="access_key" value="29ed143a-1974-4ae2-8521-3d7e67c427d4" />
+      <input type="hidden" name="subject" value="New enquiry from the Madhwai pitch deck" />
+      <input type="hidden" name="from_name" value="Madhwai Pitch Deck" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <div class="form-row">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" required />
+      </div>
+      <div class="form-row">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" required />
+      </div>
+      <div class="form-row form-row-full">
+        <label for="cf-role">I am a&hellip;</label>
+        <select id="cf-role" name="role">
+          <option value="Incubator / Mentor">Incubator / Mentor</option>
+          <option value="Investor">Investor</option>
+          <option value="Vendor">Vendor</option>
+          <option value="Customer">Customer</option>
+          <option value="Press">Press</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-row form-row-full">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="4" required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  Madhwai &nbsp;·&nbsp; NSRCEL Incubation Application &nbsp;·&nbsp; Archit Gupta &nbsp;·&nbsp; Sahitya &nbsp;·&nbsp; Tushar Singh
+</footer>
+
+<script>
+  /* reveal on scroll */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* slide dots + scroll progress */
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var nav = document.getElementById('slidenav');
+    var bar = document.getElementById('progress');
+
+    slides.forEach(function (s, i) {
+      var a = document.createElement('a');
+      a.href = '#' + s.id;
+      a.setAttribute('aria-label', 'Slide ' + (i + 1));
+      nav.appendChild(a);
+    });
+
+    var dots = Array.prototype.slice.call(nav.children);
+
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+
+      var mid = window.scrollY + window.innerHeight * 0.4;
+      var active = 0;
+      slides.forEach(function (s, i) { if (s.offsetTop <= mid) { active = i; } });
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === active); });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
+
+  /* Web3Forms submission */
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) { return; }
+    var status = document.getElementById('form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = Object.fromEntries(new FormData(form).entries());
+
+      submitBtn.disabled = true;
+      status.dataset.state = '';
+      status.textContent = 'Sending…';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json.success) {
+            status.dataset.state = 'ok';
+            status.textContent = 'Thanks — we\'ll be in touch soon.';
+            form.reset();
+          } else {
+            status.dataset.state = 'err';
+            status.textContent = 'Something went wrong. Please try again.';
+          }
+        })
+        .catch(function () {
+          status.dataset.state = 'err';
+          status.textContent = 'Network error — please try again.';
+        })
+        .finally(function () { submitBtn.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>
